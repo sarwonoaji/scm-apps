@@ -1,4 +1,5 @@
 import './bootstrap';
+import './autocomplete';
 
 import Alpine from 'alpinejs';
 
