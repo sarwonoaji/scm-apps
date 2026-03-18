@@ -311,7 +311,6 @@ class PrController extends Controller
         $pr = PrHeader::findOrFail($id);
         $data = [
             'isapprovedpurchasing' => true,
-            'approvedpurchasing_by' => null,
             'approvedpurchasing_by_name' => Auth::user()?->name,
             'approvedpurchasing_date' => now(),
         ];
@@ -333,7 +332,6 @@ class PrController extends Controller
         $pr = PrHeader::findOrFail($id);
         $data = [
             'isapprovedpurchasing' => false,
-            'approvedpurchasing_by' => null,
             'approvedpurchasing_by_name' => null,
             'approvedpurchasing_date' => null,
             'purchasing_rejected_by' => null,

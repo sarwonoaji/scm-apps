@@ -61,6 +61,12 @@ Route::middleware('auth')->group(function () {
     Route::get('pr/loader/categories', [PrController::class, 'loaderCategories'])->name('pr.loader.categories');
     Route::get('pr/loader/products', [PrController::class, 'loaderProducts'])->name('pr.loader.products');
 
+    // Purchasing PO routes
+    Route::resource('po', App\Http\Controllers\Purchasing\PoController::class);
+    Route::get('po/loader/prs', [App\Http\Controllers\Purchasing\PoController::class, 'loaderPrs'])->name('po.loader.prs');
+    Route::get('po/loader/suppliers', [App\Http\Controllers\Purchasing\PoController::class, 'loaderSuppliers'])->name('po.loader.suppliers');
+    Route::get('po/loader/pr-items', [App\Http\Controllers\Purchasing\PoController::class, 'loaderPrItems'])->name('po.loader.pritems');
+
     Route::resource('currencies',CurrenciesController::class);
 
 });

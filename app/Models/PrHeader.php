@@ -15,12 +15,13 @@ class PrHeader extends Model
         'remark',
         'is_posted',
         'isapprovedsupervisor','approvedsupervisor_by','approvedsupervisor_date',
-        'isapprovedpurchasing','approvedpurchasing_by','approvedpurchasing_date',
+        'isapprovedpurchasing','approvedpurchasing_date',
         'supervisor_rejected_by','supervisor_rejected_date',
         'approvedsupervisor_by_name','approvedpurchasing_by_name','supervisor_rejected_by_name',
         'supervisor_reject_reason','purchasing_reject_reason',
         'purchasing_rejected_by','purchasing_rejected_date','purchasing_rejected_by_name',
         'is_deleted', 'created_by', 'created_date', 'lastmodified_by', 'lastmodified_date', 'deleted_by', 'deleted_date',
+        'is_in_po',
     ];
 
     protected $casts = [
@@ -36,6 +37,7 @@ class PrHeader extends Model
         'deleted_date' => 'datetime',
         'approvedsupervisor_date' => 'datetime',
         'approvedpurchasing_date' => 'datetime',
+        'is_in_po' => 'boolean',
     ];
 
     public function items()
