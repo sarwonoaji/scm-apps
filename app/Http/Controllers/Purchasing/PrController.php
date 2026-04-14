@@ -257,7 +257,6 @@ class PrController extends Controller
         $pr = PrHeader::findOrFail($id);
         $data = [
             'isapprovedsupervisor' => true,
-            'approvedsupervisor_by' => null,
             'approvedsupervisor_by_name' => Auth::user()?->name,
             'approvedsupervisor_date' => now(),
         ];
@@ -278,11 +277,10 @@ class PrController extends Controller
         $request->validate(['reject_reason' => 'required|string|max:2000']);
         $pr = PrHeader::findOrFail($id);
         $data = [
+            'is_posted' => false,
             'isapprovedsupervisor' => false,
-            'approvedsupervisor_by' => null,
             'approvedsupervisor_date' => null,
             'approvedsupervisor_by_name' => null,
-            'supervisor_rejected_by' => null,
             'supervisor_rejected_by_name' => Auth::user()?->name,
             'supervisor_rejected_date' => now(),
             'supervisor_reject_reason' => $request->input('reject_reason'),
@@ -331,10 +329,10 @@ class PrController extends Controller
         $request->validate(['reject_reason' => 'required|string|max:2000']);
         $pr = PrHeader::findOrFail($id);
         $data = [
+            'is_posted' => false,
             'isapprovedpurchasing' => false,
             'approvedpurchasing_by_name' => null,
             'approvedpurchasing_date' => null,
-            'purchasing_rejected_by' => null,
             'purchasing_rejected_by_name' => Auth::user()?->name,
             'purchasing_rejected_date' => now(),
             'purchasing_reject_reason' => $request->input('reject_reason'),

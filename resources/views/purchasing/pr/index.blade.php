@@ -31,7 +31,9 @@
                                     <th class="px-4 py-2">Category</th>
                                     <th class="px-4 py-2">Remark</th>
                                     <th class="px-4 py-2">Supervisor</th>
+                                    <th class="px-4 py-2">Supervisor Reject</th>
                                     <th class="px-4 py-2">Purchasing</th>
+                                    <th class="px-4 py-2">Purchasing Reject</th>
                                     <th class="px-4 py-2">Aksi</th>
                                 </tr>
                             </thead>
@@ -52,6 +54,7 @@
                                                 <span class="text-sm text-gray-600">Belum</span>
                                             @endif
                                         </td>
+                                        <td class="px-4 py-2">{{ $pr->supervisor_reject_reason }}</td>
                                         <td class="px-4 py-2">
                                             @if($pr->isapprovedpurchasing)
                                                 <span class="text-sm text-green-600">Sudah</span>
@@ -59,6 +62,7 @@
                                                 <span class="text-sm text-gray-600">Belum</span>
                                             @endif
                                         </td>
+                                        <td class="px-4 py-2">{{ $pr->purchasing_reject_reason }}</td>
                                         <td class="px-4 py-2">
                                             <a href="{{ route('pr.show', $pr) }}" class="text-blue-600 mr-2">View</a>
                                             <a href="{{ route('pr.edit', $pr) }}" class="text-yellow-600 mr-2">Edit</a>
